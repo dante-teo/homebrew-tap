@@ -1,9 +1,9 @@
 class Opencut < Formula
   desc "Local video-as-code renderer"
   homepage "https://github.com/dante-teo/opencut"
-  url "https://github.com/dante-teo/opencut/releases/download/v0.21.1/opencut-cli-0.21.1-macos-arm64.tgz"
-  sha256 "199c589dab24a9169a90b77cdf16a5f71fb9fa1c708525f20e1eb83837c54a54"
-  version "0.21.1"
+  url "https://github.com/dante-teo/opencut/releases/download/v0.22.0/opencut-cli-0.22.0-macos-arm64.tgz"
+  sha256 "ca55dde9ff949eb54f941db21083b362dd6a8c479c971795e31a7b307d7f1115"
+  version "0.22.0"
   license "MIT"
 
   depends_on "ffmpeg"
