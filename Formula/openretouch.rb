@@ -1,8 +1,8 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v0.3.0/openretouch-0.3.0-macos-arm64.tar.gz"
-  sha256 "e6854cbc42ba992d365ef267152f8b129914c13e25498443cf463ea6d963ae5e"
+  url "https://github.com/dante-teo/openretouch/releases/download/v0.4.0/openretouch-0.4.0-macos-arm64.tar.gz"
+  sha256 "9f89da87d2969fa3485a79f95515743717cb82fd07173db5dbb272dd6b8135fc"
   license "MIT"
 
   depends_on arch: :arm64
@@ -11,11 +11,15 @@ class Openretouch < Formula
 
   def install
     bin.install "openretouch"
+    pkgshare.install "docs", "examples", "skills", "spikes"
     prefix.install "LICENSE", "THIRD_PARTY_NOTICES.md", "Cargo.lock", "licenses"
   end
 
   test do
     assert_equal "openretouch #{version}", shell_output("#{bin}/openretouch --version").strip
+
+    assert_predicate pkgshare/"spikes/benchmark/benchmark.py", :file?
+    assert_predicate pkgshare/"spikes/benchmark/baseline-v0.3.0.json", :file?
 
     doctor = JSON.parse(shell_output("#{bin}/openretouch --json doctor"))
     assert_equal "ok", doctor.fetch("status")
