@@ -1,8 +1,8 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v0.2.0/openretouch-0.2.0-macos-arm64.tar.gz"
-  sha256 "0696da5c438ab60780ff7648a89710a58c5814f46e49726aa9cf5ef5af66f789"
+  url "https://github.com/dante-teo/openretouch/releases/download/v0.3.0/openretouch-0.3.0-macos-arm64.tar.gz"
+  sha256 "e6854cbc42ba992d365ef267152f8b129914c13e25498443cf463ea6d963ae5e"
   license "MIT"
 
   depends_on arch: :arm64
@@ -11,7 +11,7 @@ class Openretouch < Formula
 
   def install
     bin.install "openretouch"
-    prefix.install "LICENSE"
+    prefix.install "LICENSE", "THIRD_PARTY_NOTICES.md", "Cargo.lock", "licenses"
   end
 
   test do
