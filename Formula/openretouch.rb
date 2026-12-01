@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v0.10.0/openretouch-0.10.0-macos-arm64-homebrew.tar.gz"
-  version "0.10.0"
-  sha256 "d2451c28d4f51e1ca3818f1c793cd686c15890b9b6a9ae42183657831655cc28"
+  url "https://github.com/dante-teo/openretouch/releases/download/v0.11.0/openretouch-0.11.0-macos-arm64-homebrew.tar.gz"
+  version "0.11.0"
+  sha256 "cfe3e2dc77eb797bb9ad9f98f547b4b01cce2679fbfa603c4682715a39dea7bd"
   license "MIT"
 
   depends_on arch: :arm64
@@ -25,6 +25,7 @@ class Openretouch < Formula
     assert_predicate pkgshare/"spikes/benchmark/validate_harmonization.py", :file?
     assert_predicate pkgshare/"spikes/benchmark/validate_texture.py", :file?
     assert_predicate pkgshare/"spikes/benchmark/validate_repair.py", :file?
+    assert_predicate pkgshare/"spikes/benchmark/validate_hair.py", :file?
     assert_predicate pkgshare/"spikes/benchmark/baseline-v0.3.0.json", :file?
 
     doctor = JSON.parse(shell_output("#{bin}/openretouch --json doctor"))
