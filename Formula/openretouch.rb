@@ -1,8 +1,8 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v0.4.0/openretouch-0.4.0-macos-arm64.tar.gz"
-  sha256 "9f89da87d2969fa3485a79f95515743717cb82fd07173db5dbb272dd6b8135fc"
+  url "https://github.com/dante-teo/openretouch/releases/download/v0.5.0/openretouch-0.5.0-macos-arm64.tar.gz"
+  sha256 "fbf9f1a8b6bae52724a606ead371b66473a76f2365024a0c15ea69d0678693fc"
   license "MIT"
 
   depends_on arch: :arm64
