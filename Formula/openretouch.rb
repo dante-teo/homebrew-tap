@@ -1,8 +1,8 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v0.6.0/openretouch-0.6.0-macos-arm64.tar.gz"
-  sha256 "fba165c92208503dce862929694cdcc49968f3669c8a92138eb56068d913d562"
+  url "https://github.com/dante-teo/openretouch/releases/download/v0.7.0/openretouch-0.7.0-macos-arm64.tar.gz"
+  sha256 "9faf500cffec57e189a50d51bbfdcd1011e7070152927e0db4c8b1c038ef0579"
   license "MIT"
 
   depends_on arch: :arm64
@@ -20,6 +20,7 @@ class Openretouch < Formula
 
     assert_predicate pkgshare/"spikes/benchmark/benchmark.py", :file?
     assert_predicate pkgshare/"spikes/benchmark/review.py", :file?
+    assert_predicate pkgshare/"spikes/benchmark/validate_style.py", :file?
     assert_predicate pkgshare/"spikes/benchmark/baseline-v0.3.0.json", :file?
 
     doctor = JSON.parse(shell_output("#{bin}/openretouch --json doctor"))
@@ -30,5 +31,6 @@ class Openretouch < Formula
     system bin/"openretouch", "--project", project, "project", "create"
     system bin/"openretouch", "--project", project, "project", "validate"
     system bin/"openretouch", "--project", project, "review", "batch", "--json"
+    system bin/"openretouch", "--project", project, "styles", "list", "--json"
   end
 end
