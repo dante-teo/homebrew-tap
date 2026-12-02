@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v0.17.0/openretouch-0.17.0-macos-arm64-homebrew.tar.gz"
-  version "0.17.0"
-  sha256 "d2abd55410fc1e0b9d32152df4eab1c5cf26495e36b32c2b3bae1c52370acffb"
+  url "https://github.com/dante-teo/openretouch/releases/download/v0.18.0/openretouch-0.18.0-macos-arm64-homebrew.tar.gz"
+  version "0.18.0"
+  sha256 "8632dd07582c5b965a70c311727a1a5e842a0ee40b0d5b93651b1b4831a3e72a"
   license "MIT"
 
   depends_on arch: :arm64
@@ -18,6 +18,12 @@ class Openretouch < Formula
 
   test do
     assert_equal "openretouch #{version}", shell_output("#{bin}/openretouch --version").strip
+
+    cd testpath do
+      system bin/"openretouch", "skill", "install"
+      assert_equal (pkgshare/"skills/photo-retoucher/SKILL.md").read,
+                   (testpath/".agents/skills/photo-retoucher/SKILL.md").read
+    end
 
     assert_predicate pkgshare/"spikes/benchmark/benchmark.py", :file?
     assert_predicate pkgshare/"spikes/benchmark/review.py", :file?
