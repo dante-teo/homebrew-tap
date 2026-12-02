@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v0.15.0/openretouch-0.15.0-macos-arm64-homebrew.tar.gz"
-  version "0.15.0"
-  sha256 "daa3fc31f5322c27d3fbf2f7be3eb2148d2015b3987af3210fe3cb649e3735c2"
+  url "https://github.com/dante-teo/openretouch/releases/download/v0.16.0/openretouch-0.16.0-macos-arm64-homebrew.tar.gz"
+  version "0.16.0"
+  sha256 "f0f07cdd5dc07e7977447bbf54902d517d6ecbc3cf379f0baf74bb3e03909866"
   license "MIT"
 
   depends_on arch: :arm64
@@ -39,6 +39,8 @@ class Openretouch < Formula
     system bin/"openretouch", "--project", project, "project", "create"
     system bin/"openretouch", "--project", project, "project", "validate"
     system bin/"openretouch", "--project", project, "review", "batch", "--json"
+    system bin/"openretouch", "--json", "schema", "correction-trial-request"
+    assert_predicate pkgshare/"spikes/benchmark/validate_correction.py", :file?
     system bin/"openretouch", "--project", project, "styles", "list", "--json"
   end
 end
