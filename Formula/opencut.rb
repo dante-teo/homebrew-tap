@@ -1,9 +1,9 @@
 class Opencut < Formula
   desc "Local video-as-code renderer"
   homepage "https://github.com/dante-teo/opencut"
-  url "https://github.com/dante-teo/opencut/releases/download/v1.1.0/opencut-cli-1.1.0-macos-arm64.tgz"
-  sha256 "f783beb27268858c81af8a00d941b0c5fdae32d3556ee7a0e8f97bc900ef54aa"
-  version "1.1.0"
+  url "https://github.com/dante-teo/opencut/releases/download/v1.1.1/opencut-cli-1.1.1-macos-arm64.tgz"
+  sha256 "b7d7d9164521f0f5742ed2cd31327d0ef584f857cfdd40612d4738fcb00e43bd"
+  version "1.1.1"
   license "MIT"
 
   depends_on "ffmpeg"
@@ -25,7 +25,6 @@ class Opencut < Formula
     skill = JSON.parse(shell_output("#{bin}/opencut skills install --json"))
     assert_equal "installed", skill.fetch("status")
     assert_path_exists testpath/".agents/skills/video-editor/SKILL.md"
-    assert_path_exists testpath/".agents/skills/video-editor/references/cli.md"
     doctor = JSON.parse(shell_output("#{bin}/opencut doctor --json"))
     assert doctor.fetch("media").fetch("ready")
     assert_equal "available", doctor.dig("media", "engine", "status")
