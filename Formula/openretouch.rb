@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v1.1.1/openretouch-1.1.1-macos-arm64-homebrew.tar.gz"
-  version "1.1.1"
-  sha256 "7f7a3e8e316e3bac70ebd64b2a53aa9a009a24ffc337097fabc7ad7084c963d0"
+  url "https://github.com/dante-teo/openretouch/releases/download/v2.0.0/openretouch-2.0.0-macos-arm64-homebrew.tar.gz"
+  version "2.0.0"
+  sha256 "d38ca4e47f84685f2c69f7b49bc90a688634aa30cd63328ce1f8cbeefd4a7cb0"
   license "MIT"
 
   depends_on arch: :arm64
@@ -45,11 +45,10 @@ class Openretouch < Formula
     assert_equal "ok", doctor.fetch("status")
     assert doctor.dig("result", "data", "libheif")
 
-    project = testpath/"test.orp"
+    project = testpath/"test.json"
     system bin/"openretouch", "--project", project, "project", "create"
     system bin/"openretouch", "--project", project, "project", "validate"
-    system bin/"openretouch", "--project", project, "project", "size", "--json"
-    system bin/"openretouch", "--project", project, "project", "clean", "--dry-run", "--json"
+    assert_predicate project, :file?
     system bin/"openretouch", "--project", project, "review", "batch", "--json"
     system bin/"openretouch", "--json", "schema", "correction-trial-request"
     assert_predicate pkgshare/"spikes/benchmark/validate_correction.py", :file?
