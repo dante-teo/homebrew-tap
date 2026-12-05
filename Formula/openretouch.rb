@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v1.1.0/openretouch-1.1.0-macos-arm64-homebrew.tar.gz"
-  version "1.1.0"
-  sha256 "45160bae9d718284c89f95376d0957f8f18dc1f34851e0bb93d64fb0a55b2dc9"
+  url "https://github.com/dante-teo/openretouch/releases/download/v1.1.1/openretouch-1.1.1-macos-arm64-homebrew.tar.gz"
+  version "1.1.1"
+  sha256 "7f7a3e8e316e3bac70ebd64b2a53aa9a009a24ffc337097fabc7ad7084c963d0"
   license "MIT"
 
   depends_on arch: :arm64
@@ -12,7 +12,7 @@ class Openretouch < Formula
 
   def install
     bin.install "openretouch"
-    pkgshare.install "docs", "examples", "skills", "spikes"
+    pkgshare.install "examples", "spikes"
     prefix.install "LICENSE", "THIRD_PARTY_NOTICES.md", "Cargo.lock", "licenses"
   end
 
@@ -21,8 +21,12 @@ class Openretouch < Formula
 
     cd testpath do
       system bin/"openretouch", "skill", "install"
-      assert_equal (pkgshare/"skills/photo-retoucher/SKILL.md").read,
-                   (testpath/".agents/skills/photo-retoucher/SKILL.md").read
+      skill = testpath/".agents/skills/photo-retoucher/SKILL.md"
+      assert_predicate skill, :file?
+      capabilities = JSON.parse(shell_output("#{bin}/openretouch --json capabilities")).dig("result", "data")
+      %w[category_query schema_query].each do |query|
+        assert_includes skill.read.lines.map(&:chomp), "openretouch #{capabilities.fetch(query)}"
+      end
     end
 
     assert_predicate pkgshare/"spikes/benchmark/benchmark.py", :file?
