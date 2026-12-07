@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v2.0.0/openretouch-2.0.0-macos-arm64-homebrew.tar.gz"
-  version "2.0.0"
-  sha256 "d38ca4e47f84685f2c69f7b49bc90a688634aa30cd63328ce1f8cbeefd4a7cb0"
+  url "https://github.com/dante-teo/openretouch/releases/download/v2.1.0/openretouch-2.1.0-macos-arm64-homebrew.tar.gz"
+  version "2.1.0"
+  sha256 "9f7de4adb2e6e6744d7b7ca946f03382ae87d9767af80bfac0d138ec2398863c"
   license "MIT"
 
   depends_on arch: :arm64
@@ -11,12 +11,14 @@ class Openretouch < Formula
   depends_on :macos
 
   def install
-    bin.install "openretouch"
+    bin.install "openretouch", "openretouch-upscale"
     pkgshare.install "examples", "spikes"
     prefix.install "LICENSE", "THIRD_PARTY_NOTICES.md", "Cargo.lock", "licenses"
   end
 
   test do
+    assert_predicate bin/"openretouch-upscale", :executable?
+    assert_predicate pkgshare/"examples/nmkd-upscale.md", :file?
     assert_equal "openretouch #{version}", shell_output("#{bin}/openretouch --version").strip
 
     cd testpath do
