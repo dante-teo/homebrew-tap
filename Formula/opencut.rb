@@ -1,9 +1,9 @@
 class Opencut < Formula
   desc "Local video-as-code renderer"
   homepage "https://github.com/dante-teo/opencut"
-  url "https://github.com/dante-teo/opencut/releases/download/v1.1.4/opencut-cli-1.1.4-macos-arm64.tgz"
-  sha256 "05cc19951ead4ed2ad70ac85be6c91919f1e9f208b7fdfecdd881f43b776763b"
-  version "1.1.4"
+  url "https://github.com/dante-teo/opencut/releases/download/v1.2.0/opencut-cli-1.2.0-macos-arm64.tgz"
+  sha256 "e3dfb7ec3e17884a62c4176ed7e7bccd0759ddb845db26230c2db4e140848de5"
+  version "1.2.0"
   license "MIT"
 
   depends_on "ffmpeg"
@@ -22,9 +22,13 @@ class Opencut < Formula
 
   test do
     assert_equal version.to_s, shell_output("#{bin}/opencut --version").strip
+    shown = JSON.parse(shell_output("#{bin}/opencut skills show --json"))
+    assert_equal "video-editor", shown.fetch("name")
+    refute_predicate testpath/".agents", :exist?
+    assert_match "# OpenCut CLI", shell_output("#{bin}/opencut skills show --reference references/cli.md")
     skill = JSON.parse(shell_output("#{bin}/opencut skills install --json"))
     assert_equal "installed", skill.fetch("status")
-    assert_path_exists testpath/".agents/skills/video-editor/SKILL.md"
+    assert_equal shown.fetch("content"), (testpath/".agents/skills/video-editor/SKILL.md").read
     doctor = JSON.parse(shell_output("#{bin}/opencut doctor --json"))
     assert doctor.fetch("media").fetch("ready")
     assert_equal "available", doctor.dig("media", "engine", "status")
