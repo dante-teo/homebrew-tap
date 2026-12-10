@@ -1,5 +1,5 @@
 class Opencut < Formula
-  desc "Local video-as-code renderer"
+  desc "Video editing CLI for coding agents with TypeScript timelines"
   homepage "https://github.com/dante-teo/opencut"
   url "https://github.com/dante-teo/opencut/releases/download/v1.5.0/opencut-cli-1.5.0-macos-arm64.tgz"
   sha256 "2bbf0c35649725522cd1820bc973febfb374a463e3dd8b7b11fefa9f5885d2b9"
