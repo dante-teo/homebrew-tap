@@ -1,9 +1,9 @@
 class Opencut < Formula
   desc "Video editing CLI for coding agents with TypeScript timelines"
   homepage "https://github.com/dante-teo/opencut"
-  url "https://github.com/dante-teo/opencut/releases/download/v1.8.0/opencut-cli-1.8.0-macos-arm64.tgz"
-  sha256 "48477a080229976dea0a8a0d573c1ca63ea7cca144f6c506a3e4259af0148fdf"
-  version "1.8.0"
+  url "https://github.com/dante-teo/opencut/releases/download/v1.9.0/opencut-cli-1.9.0-macos-arm64.tgz"
+  sha256 "7b25bf2a6e92451ad7067fdd98a4ac1ee11d022dbdfe45985a6a20a2787dcc6a"
+  version "1.9.0"
   license "MIT"
 
   depends_on "ffmpeg"
