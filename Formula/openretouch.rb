@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v2.3.0/openretouch-2.3.0-macos-arm64-homebrew.tar.gz"
-  version "2.3.0"
-  sha256 "f8cb9e1d73507592b35e880937f08e9c9613659d3364df8536251419d119716e"
+  url "https://raw.githubusercontent.com/dante-teo/homebrew-tap/d49516c752cb60a04ebb96fa3ba4b12932fff097/openretouch-2.4.0-macos-arm64-homebrew.tar.gz"
+  version "2.4.0"
+  sha256 "50bc9687b166acf5fd8b6c5c4995fd0c508f70171b459993719f71529beec4ef"
   license "MIT"
 
   depends_on arch: :arm64
@@ -16,9 +16,19 @@ class Openretouch < Formula
     prefix.install "LICENSE", "THIRD_PARTY_NOTICES.md", "Cargo.lock", "licenses"
   end
 
+  def caveats
+    <<~EOS
+      AI upscaling requires separate model setup.
+      See #{pkgshare}/examples/upscale.md for Fast and Quality instructions.
+    EOS
+  end
+
   test do
     assert_predicate bin/"openretouch-upscale", :executable?
     assert_predicate pkgshare/"examples/nmkd-upscale.md", :file?
+    assert_predicate pkgshare/"examples/setup-seedvr2.sh", :file?
+    assert_predicate pkgshare/"examples/upscale.md", :file?
+    assert_includes shell_output("#{bin}/openretouch export --help"), "fast, quality"
     assert_equal "openretouch #{version}", shell_output("#{bin}/openretouch --version").strip
 
     cd testpath do
