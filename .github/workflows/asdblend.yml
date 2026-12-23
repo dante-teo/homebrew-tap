@@ -1,0 +1,36 @@
+name: Promote asdblend
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released version without v
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency: asdblend-promotion
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check release and update only the asdblend formula
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          file="asdblend-$VERSION.tar.gz"
+          gh release download "v$VERSION" -R dante-teo/asdblend -p "$file" -p SHA256SUMS
+          digest=$(sha256sum "$file" | cut -d' ' -f1)
+          grep -Fx "$digest  $file" SHA256SUMS
+          sed -e "s/@VERSION@/$VERSION/g" -e "s/@SHA256@/$digest/g" .github/asdblend.rb.in > Formula/asdblend.rb
+          ruby -c Formula/asdblend.rb
+          git add Formula/asdblend.rb
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "asdblend $VERSION"
+          git push origin HEAD:main
