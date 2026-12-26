@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://raw.githubusercontent.com/dante-teo/homebrew-tap/5f2880386dcc65ebcdb1123a84da3aacc7656d81/openretouch-2.5.0-macos-arm64-homebrew.tar.gz"
-  version "2.5.0"
-  sha256 "26960af5738e757c2b970659757b0f858af9c149ced5ca6e0a017c95c557b81f"
+  url "https://github.com/dante-teo/openretouch/releases/download/v2.6.0/openretouch-2.6.0-macos-arm64-homebrew.tar.gz"
+  version "2.6.0"
+  sha256 "4445bafb59eea547ac552c0b693df3208d5833e7b01789a66027f9bfe7554773"
   license "MIT"
 
   depends_on arch: :arm64
@@ -18,7 +18,7 @@ class Openretouch < Formula
 
   def caveats
     <<~EOS
-      AI upscaling requires separate model setup.
+      Quality now requires Kandinsky ImageSR 2.0 Full 4B. Install its weights separately.
       See #{pkgshare}/examples/upscale.md for Fast and Quality instructions.
       Open #{pkgshare}/examples/upscale-editor.html to adjust AI strength by region.
     EOS
@@ -27,11 +27,14 @@ class Openretouch < Formula
   test do
     assert_predicate bin/"openretouch-upscale", :executable?
     assert_predicate pkgshare/"examples/nmkd-upscale.md", :file?
-    assert_predicate pkgshare/"examples/setup-seedvr2.sh", :file?
+    assert_predicate pkgshare/"examples/setup-kandinsky.sh", :file?
     assert_predicate pkgshare/"examples/upscale.md", :file?
-    assert_includes shell_output("#{bin}/openretouch export --help"), "fast, quality"
+    help = shell_output("#{bin}/openretouch export --help")
+    assert_includes help, "fast, quality"
     assert_predicate pkgshare/"examples/upscale-editor.html", :file?
-    assert_includes shell_output("#{bin}/openretouch export --help"), "--upscale-strength"
+    %w[--upscale-strength --upscale-level --upscale-creativity].each do |flag|
+      assert_includes help, flag
+    end
     assert_equal "openretouch #{version}", shell_output("#{bin}/openretouch --version").strip
 
     cd testpath do
