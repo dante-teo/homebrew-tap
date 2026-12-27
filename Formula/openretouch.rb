@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v2.11.0/openretouch-2.11.0-macos-arm64-homebrew.tar.gz"
-  version "2.11.0"
-  sha256 "95b3aad8ee328a035d4b993e8c1b9e933a2004203a3a4ada073d7a071d009759"
+  url "https://github.com/dante-teo/openretouch/releases/download/v2.12.0/openretouch-2.12.0-macos-arm64-homebrew.tar.gz"
+  version "2.12.0"
+  sha256 "39a8e2a1f096f87b00d4acd537b48a0be2b9a9484f8243e781771fe4603469e8"
   license "MIT"
 
   depends_on arch: :arm64
@@ -22,7 +22,9 @@ class Openretouch < Formula
       https://github.com/dante-teo/openretouch/blob/v#{version}/docs/export-review.md
 
       Default portrait detection requires separately installed MediaPipe files.
-      Optional two-pass refinement needs opaque PNGs, ImageMagick 7 and Python FaceMesh.
+      The refine mode now aligns local details across the frame without face detection.
+      For the 2.11.0 two-pass workflow, change landmarks.type from refine to face_mesh.
+      The face_mesh mode needs opaque PNGs, ImageMagick 7 and Python FaceMesh.
       Set OPENRETOUCH_REFINE_PYTHON to the interpreter path for that mode.
       Saving a refined review requires project format 4, even before acceptance.
       Keep a copy first if you need to use OpenRetouch 2.9.0 or earlier.
@@ -45,6 +47,7 @@ class Openretouch < Formula
     assert_equal "automatic", portrait.dig("properties", "landmarks", "default", "type")
     modes = portrait.dig("$defs", "PortraitLandmarks", "oneOf").map { |m| m.dig("properties", "type", "const") }
     assert_includes modes, "refine"
+    assert_includes modes, "face_mesh"
     assert_includes shell_output("#{bin}/openretouch external accept-portrait --help"), "accept-portrait"
     assert_includes shell_output("#{bin}/openretouch review export --help"), "--reuse-regions"
     assert_includes shell_output("#{bin}/openretouch external preview --help"), "preview"
