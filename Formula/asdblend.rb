@@ -1,8 +1,8 @@
 class Asdblend < Formula
   desc "Compile compact Blender scenes to standalone Python"
   homepage "https://github.com/dante-teo/asdblend"
-  url "https://github.com/dante-teo/asdblend/releases/download/v0.4.0/asdblend-0.4.0.tar.gz"
-  sha256 "31e8965db74dd8d24e874e718fa11c436c4843de147d3ef228c5d65d97cf11b0"
+  url "https://github.com/dante-teo/asdblend/releases/download/v0.5.0/asdblend-0.5.0.tar.gz"
+  sha256 "186eac8b512d5699930492c8bcb5c5861ce276f49f62844ccb8affbb0ff580d2"
   license "MIT"
 
   depends_on "node@24"
