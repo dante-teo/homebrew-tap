@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v2.7.0/openretouch-2.7.0-macos-arm64-homebrew.tar.gz"
-  version "2.7.0"
-  sha256 "5dafe49e06ec78589f641f77929dee17637408f42ff90219de4fcf80698cb271"
+  url "https://github.com/dante-teo/openretouch/releases/download/v2.8.0/openretouch-2.8.0-macos-arm64-homebrew.tar.gz"
+  version "2.8.0"
+  sha256 "de16447edce9b8e4fdf5bf43f4c76b294d3182f62851fac96eff7d308bec5af7"
   license "MIT"
 
   depends_on arch: :arm64
@@ -18,6 +18,10 @@ class Openretouch < Formula
 
   def caveats
     <<~EOS
+      Portrait imports with "portrait": true save projects in format 2.
+      Older versions cannot open them. See the guide before importing:
+      https://github.com/dante-teo/openretouch/blob/v#{version}/docs/portrait-restoration.md
+
       Quality now requires Kandinsky ImageSR 2.0 Full 4B. Install its weights separately.
       See #{pkgshare}/examples/upscale.md for Fast and Quality instructions.
       Open #{pkgshare}/examples/upscale-editor.html to adjust AI strength by region.
@@ -29,6 +33,8 @@ class Openretouch < Formula
     assert_predicate pkgshare/"examples/nmkd-upscale.md", :file?
     assert_predicate pkgshare/"examples/setup-kandinsky.sh", :file?
     assert_predicate pkgshare/"examples/upscale.md", :file?
+    assert_includes shell_output("#{bin}/openretouch external portrait --help"), "portrait"
+    assert_includes shell_output("#{bin}/openretouch external accept-portrait --help"), "accept-portrait"
     help = shell_output("#{bin}/openretouch export --help")
     assert_includes help, "fast, quality"
     assert_predicate pkgshare/"examples/upscale-editor.html", :file?
