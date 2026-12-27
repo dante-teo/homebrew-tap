@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v2.10.0/openretouch-2.10.0-macos-arm64-homebrew.tar.gz"
-  version "2.10.0"
-  sha256 "4060b56b051503c6f1e99a036cbeba28a2fc0681df3aaba083c9ac88f2904078"
+  url "https://github.com/dante-teo/openretouch/releases/download/v2.11.0/openretouch-2.11.0-macos-arm64-homebrew.tar.gz"
+  version "2.11.0"
+  sha256 "95b3aad8ee328a035d4b993e8c1b9e933a2004203a3a4ada073d7a071d009759"
   license "MIT"
 
   depends_on arch: :arm64
@@ -21,7 +21,9 @@ class Openretouch < Formula
       Use export --review to inspect a delivery and revisit saved locations.
       https://github.com/dante-teo/openretouch/blob/v#{version}/docs/export-review.md
 
-      Automatic portrait detection requires separately installed MediaPipe files.
+      Default portrait detection requires separately installed MediaPipe files.
+      Optional two-pass refinement needs opaque PNGs, ImageMagick 7 and Python FaceMesh.
+      Set OPENRETOUCH_REFINE_PYTHON to the interpreter path for that mode.
       Saving a refined review requires project format 4, even before acceptance.
       Keep a copy first if you need to use OpenRetouch 2.9.0 or earlier.
       Portrait imports require format 2 and saved regional sources require format 3.
@@ -41,6 +43,8 @@ class Openretouch < Formula
     assert_includes shell_output("#{bin}/openretouch external portrait --help"), "portrait"
     portrait = JSON.parse(shell_output("#{bin}/openretouch --json schema portrait-request")).dig("result", "data")
     assert_equal "automatic", portrait.dig("properties", "landmarks", "default", "type")
+    modes = portrait.dig("$defs", "PortraitLandmarks", "oneOf").map { |m| m.dig("properties", "type", "const") }
+    assert_includes modes, "refine"
     assert_includes shell_output("#{bin}/openretouch external accept-portrait --help"), "accept-portrait"
     assert_includes shell_output("#{bin}/openretouch review export --help"), "--reuse-regions"
     assert_includes shell_output("#{bin}/openretouch external preview --help"), "preview"
