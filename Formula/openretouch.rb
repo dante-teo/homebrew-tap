@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v2.8.0/openretouch-2.8.0-macos-arm64-homebrew.tar.gz"
-  version "2.8.0"
-  sha256 "de16447edce9b8e4fdf5bf43f4c76b294d3182f62851fac96eff7d308bec5af7"
+  url "https://github.com/dante-teo/openretouch/releases/download/v2.9.0/openretouch-2.9.0-macos-arm64-homebrew.tar.gz"
+  version "2.9.0"
+  sha256 "2406d7b11e1b9f1c4af9c4cb6a40a485ca84b7d067c6d953ae22e3c6abcfdddf"
   license "MIT"
 
   depends_on arch: :arm64
@@ -18,11 +18,15 @@ class Openretouch < Formula
 
   def caveats
     <<~EOS
-      Portrait imports with "portrait": true save projects in format 2.
-      Older versions cannot open them. See the guide before importing:
+      Use export --review to inspect a delivery and revisit saved locations.
+      https://github.com/dante-teo/openretouch/blob/v#{version}/docs/export-review.md
+
+      Portrait imports require project format 2. Saving regional patch sources
+      requires format 3, even after undo. Keep a copy before using these features
+      if you need to open the project in an older editor.
       https://github.com/dante-teo/openretouch/blob/v#{version}/docs/portrait-restoration.md
 
-      Quality now requires Kandinsky ImageSR 2.0 Full 4B. Install its weights separately.
+      Quality requires Kandinsky ImageSR 2.0 Full 4B. Install its weights separately.
       See #{pkgshare}/examples/upscale.md for Fast and Quality instructions.
       Open #{pkgshare}/examples/upscale-editor.html to adjust AI strength by region.
     EOS
@@ -35,7 +39,11 @@ class Openretouch < Formula
     assert_predicate pkgshare/"examples/upscale.md", :file?
     assert_includes shell_output("#{bin}/openretouch external portrait --help"), "portrait"
     assert_includes shell_output("#{bin}/openretouch external accept-portrait --help"), "accept-portrait"
+    assert_includes shell_output("#{bin}/openretouch review export --help"), "--reuse-regions"
+    assert_includes shell_output("#{bin}/openretouch external preview --help"), "preview"
+    assert_includes shell_output("#{bin}/openretouch inspect upscale --help"), "--strengths"
     help = shell_output("#{bin}/openretouch export --help")
+    assert_includes help, "--review"
     assert_includes help, "fast, quality"
     assert_predicate pkgshare/"examples/upscale-editor.html", :file?
     %w[--upscale-strength --upscale-level --upscale-creativity].each do |flag|
