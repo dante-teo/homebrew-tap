@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v2.9.0/openretouch-2.9.0-macos-arm64-homebrew.tar.gz"
-  version "2.9.0"
-  sha256 "2406d7b11e1b9f1c4af9c4cb6a40a485ca84b7d067c6d953ae22e3c6abcfdddf"
+  url "https://github.com/dante-teo/openretouch/releases/download/v2.10.0/openretouch-2.10.0-macos-arm64-homebrew.tar.gz"
+  version "2.10.0"
+  sha256 "4060b56b051503c6f1e99a036cbeba28a2fc0681df3aaba083c9ac88f2904078"
   license "MIT"
 
   depends_on arch: :arm64
@@ -21,9 +21,10 @@ class Openretouch < Formula
       Use export --review to inspect a delivery and revisit saved locations.
       https://github.com/dante-teo/openretouch/blob/v#{version}/docs/export-review.md
 
-      Portrait imports require project format 2. Saving regional patch sources
-      requires format 3, even after undo. Keep a copy before using these features
-      if you need to open the project in an older editor.
+      Automatic portrait detection requires separately installed MediaPipe files.
+      Saving a refined review requires project format 4, even before acceptance.
+      Keep a copy first if you need to use OpenRetouch 2.9.0 or earlier.
+      Portrait imports require format 2 and saved regional sources require format 3.
       https://github.com/dante-teo/openretouch/blob/v#{version}/docs/portrait-restoration.md
 
       Quality requires Kandinsky ImageSR 2.0 Full 4B. Install its weights separately.
@@ -38,6 +39,8 @@ class Openretouch < Formula
     assert_predicate pkgshare/"examples/setup-kandinsky.sh", :file?
     assert_predicate pkgshare/"examples/upscale.md", :file?
     assert_includes shell_output("#{bin}/openretouch external portrait --help"), "portrait"
+    portrait = JSON.parse(shell_output("#{bin}/openretouch --json schema portrait-request")).dig("result", "data")
+    assert_equal "automatic", portrait.dig("properties", "landmarks", "default", "type")
     assert_includes shell_output("#{bin}/openretouch external accept-portrait --help"), "accept-portrait"
     assert_includes shell_output("#{bin}/openretouch review export --help"), "--reuse-regions"
     assert_includes shell_output("#{bin}/openretouch external preview --help"), "preview"
