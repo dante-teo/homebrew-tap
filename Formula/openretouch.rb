@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v2.13.0/openretouch-2.13.0-macos-arm64-homebrew.tar.gz"
-  version "2.13.0"
-  sha256 "6b6f95ebfb61c1e11e7cbfc80f44f17a2b745ea1cbb947a6f9b9c8c8781c1ce5"
+  url "https://github.com/dante-teo/openretouch/releases/download/v2.14.0/openretouch-2.14.0-macos-arm64-homebrew.tar.gz"
+  version "2.14.0"
+  sha256 "b334d19bb318efb208680cbf4d4d9cc55b17afd2d4d2bf569e202be8b8fa121e"
   license "MIT"
 
   depends_on arch: :arm64
@@ -28,6 +28,7 @@ class Openretouch < Formula
       which OpenRetouch 2.12 and earlier cannot open.
       https://github.com/dante-teo/openretouch/blob/v#{version}/docs/portrait-restoration.md
 
+      Run openretouch doctor --fast to check your local NMKD model and ONNX Runtime.
       Quality requires Kandinsky ImageSR 2.0 Full 4B. Install its weights separately.
       See #{pkgshare}/examples/upscale.md for Fast and Quality instructions.
       Open #{pkgshare}/examples/upscale-editor.html to adjust AI strength by region.
@@ -82,6 +83,7 @@ class Openretouch < Formula
     assert_predicate pkgshare/"spikes/benchmark/validate_external.py", :file?
     assert_predicate pkgshare/"spikes/benchmark/baseline-v0.3.0.json", :file?
 
+    assert_includes shell_output("#{bin}/openretouch doctor --help"), "--fast"
     doctor = JSON.parse(shell_output("#{bin}/openretouch --json doctor"))
     assert_equal "ok", doctor.fetch("status")
     assert doctor.dig("result", "data", "libheif")
