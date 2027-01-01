@@ -1,0 +1,36 @@
+name: Promote asd3d
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released version without v
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency: asd3d-promotion
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check release and update only the asd3d formula
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          file="asd3d-$VERSION-macos-arm64.tar.gz"
+          gh release download "v$VERSION" -R dante-teo/asd3d -p "$file" -p SHA256SUMS
+          digest=$(sha256sum "$file" | cut -d' ' -f1)
+          grep -Fx "$digest  $file" SHA256SUMS
+          sed -e "s/@VERSION@/$VERSION/g" -e "s/@SHA256@/$digest/g" .github/asd3d.rb.in > Formula/asd3d.rb
+          ruby -c Formula/asd3d.rb
+          git add Formula/asd3d.rb
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "asd3d $VERSION"
+          git push origin HEAD:main
