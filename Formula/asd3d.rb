@@ -1,9 +1,9 @@
 class Asd3d < Formula
   desc "Render stills and animations from portable TypeScript scenes"
   homepage "https://github.com/dante-teo/asd3d"
-  url "https://github.com/dante-teo/asd3d/releases/download/v0.1.2/asd3d-0.1.2-macos-arm64.tar.gz"
-  version "0.1.2"
-  sha256 "fe479ac65064be700be4df4c83a64089e597219d0608cea7cc865caae18a087f"
+  url "https://github.com/dante-teo/asd3d/releases/download/v0.2.0/asd3d-0.2.0-macos-arm64.tar.gz"
+  version "0.2.0"
+  sha256 "a7c69b0d3b8b4c5a7defdf7d595386892ed75dc468471dbdfcbca819dbc2bbaf"
   license "GPL-3.0-or-later"
 
   depends_on "ffmpeg"
