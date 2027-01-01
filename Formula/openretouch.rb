@@ -1,9 +1,9 @@
 class Openretouch < Formula
   desc "Non-destructive command-line photo editor"
   homepage "https://github.com/dante-teo/openretouch"
-  url "https://github.com/dante-teo/openretouch/releases/download/v2.14.0/openretouch-2.14.0-macos-arm64-homebrew.tar.gz"
-  version "2.14.0"
-  sha256 "b334d19bb318efb208680cbf4d4d9cc55b17afd2d4d2bf569e202be8b8fa121e"
+  url "https://github.com/dante-teo/openretouch/releases/download/v2.15.0/openretouch-2.15.0-macos-arm64-homebrew.tar.gz"
+  version "2.15.0"
+  sha256 "765f498aa0a520a81d5decb446139007c716d34f54f3e1f40a66c4995aafc575"
   license "MIT"
 
   depends_on arch: :arm64
@@ -21,10 +21,10 @@ class Openretouch < Formula
       Use export --review to inspect a delivery and revisit saved locations.
       https://github.com/dante-teo/openretouch/blob/v#{version}/docs/export-review.md
 
-      Set landmarks.type to refine for offline asdRefine Mini V4 on macOS.
+      Set landmarks.type to refine for offline asdRefine Mini V5 on macOS.
       Use a full stage 0 original and an unrefined sRGB PNG imported with portrait:true.
       The separate automatic point workflow still requires MediaPipe.
-      Back up projects before saving a Mini V4 review. This writes format 5,
+      Back up projects before saving a Mini V5 review. This writes format 5,
       which OpenRetouch 2.12 and earlier cannot open.
       https://github.com/dante-teo/openretouch/blob/v#{version}/docs/portrait-restoration.md
 
@@ -46,7 +46,7 @@ class Openretouch < Formula
     modes = portrait.dig("$defs", "PortraitLandmarks", "oneOf").map { |m| m.dig("properties", "type", "const") }
     assert_includes modes, "refine"
     refute_includes modes, "face_mesh"
-    assert_includes portrait.to_json, "asdRefine Mini V4"
+    assert_includes portrait.to_json, "asdRefine Mini V5"
     assert_predicate prefix/"licenses/opencv4/LICENSE", :file?
     assert_includes shell_output("#{bin}/openretouch external accept-portrait --help"), "accept-portrait"
     assert_includes shell_output("#{bin}/openretouch review export --help"), "--reuse-regions"
