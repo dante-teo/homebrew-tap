@@ -1,9 +1,9 @@
 class Asd2d < Formula
   desc "Animate TypeScript characters and render transparent 2D sequences"
   homepage "https://github.com/dante-teo/asdtoon"
-  url "https://github.com/dante-teo/asdtoon/releases/download/v0.4.0/asd2d-0.4.0-macos-arm64.tar.gz"
-  version "0.4.0"
-  sha256 "c065bf21034b13feeb36da328a70f24d049bc939142cc57b0ebea885c8dfc67f"
+  url "https://github.com/dante-teo/asdtoon/releases/download/v0.5.0/asd2d-0.5.0-macos-arm64.tar.gz"
+  version "0.5.0"
+  sha256 "1139bf433731f99c620bae1320ac99ca3cd916036d6c18c814af3a53badd1984"
   license "MIT"
 
   depends_on "ffmpeg"
